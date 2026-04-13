@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Unfollowers</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Unfollowers Check</h1>
+      <p class="subtitle">Accounts you follow that don't follow back</p>
+    </header>
+
+    <div id="view-idle" class="view active">
+      <div class="warning">
+        <span class="warning-icon">&#9888;</span>
+        <span>Run this on <strong>instagram.com</strong> while logged in. Requests are spaced out to avoid rate limits.</span>
+      </div>
+      <button id="btn-start" class="btn-primary">Start Check</button>
+    </div>
+
+    <div id="view-loading" class="view">
+      <div class="spinner"></div>
+      <p id="progress-text" class="progress-text">Initializing...</p>
+      <p class="hint">Fetching pages with delays to stay safe...</p>
+    </div>
+
+    <div id="view-error" class="view">
+      <p class="error-icon">&#10060;</p>
+      <p id="error-text" class="error-text"></p>
+      <button id="btn-retry" class="btn-secondary">Try Again</button>
+    </div>
+
+    <div id="view-results" class="view">
+      <div class="stats-bar">
+        <div class="stat">
+          <span id="stat-following" class="stat-value">0</span>
+          <span class="stat-label">Following</span>
+        </div>
+        <div class="stat">
+          <span id="stat-followers" class="stat-value">0</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat highlight">
+          <span id="stat-nonfollowers" class="stat-value">0</span>
+          <span class="stat-label">Not Following Back</span>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Filter by username..." autocomplete="off">
+      </div>
+
+      <ul id="user-list" class="user-list"></ul>
+
+      <div class="actions">
+        <button id="btn-new-check" class="btn-secondary">Run Again</button>
+        <button id="btn-export" class="btn-ghost">Open Full Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
